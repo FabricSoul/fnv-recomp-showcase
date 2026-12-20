@@ -31,7 +31,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <h1>原生 NV：原版与增强版画质对比</h1>
 <p class="lede">这是一个《辐射：新维加斯》原生移植项目的开发进度展示。游戏由我们自己的 Vulkan 渲染器绘制，并在其上叠加画质增强效果。左边或 A 是原版画面，右边或 B 是增强画面。除非特别注明，截图都来自 RTX 4090，而且是同一帧、同一机位的对比。</p>
 <nav>
-<a href="#showcase6">六场景总览</a><a href="#vivid">鲜艳预设</a><a href="#water">水面</a><a href="#volume">体积光</a><a href="#camfx">镜头效果</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
+<a href="#showcase6">六场景总览</a><a href="#vivid">鲜艳预设</a><a href="#water">水面</a><a href="#volume">体积光</a><a href="#mat">材质</a><a href="#camfx">镜头效果</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
 </nav>
 
 <section id="showcase6">
@@ -65,6 +65,13 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <h2>实机：体积光 <span class="tag">实时运行</span></h2>
 <p class="note">RTX 4090 上实时渲染：Cottonwood Cove 日出时的云隙光柱，转动镜头时用时间复用来保持稳定。</p>
 <figure><img src="img/volumetric-live.jpg" alt="实机体积光" loading="lazy"><figcaption>实机转动镜头时的连续帧</figcaption></figure>
+</section>
+
+<section id="mat">
+<h2>材质 PBR：木地板反光与金属环境反射 <span class="tag">新</span></h2>
+<figure><img src="img/materials.jpg" alt="材质整帧" loading="lazy"><figcaption>整帧：酒店木地板出现暖色灯光光斑；Primm 石材粗糙，几乎不变（符合物理）</figcaption></figure>
+<p></p>
+<figure><img src="img/metal.jpg" alt="金属" loading="lazy"><figcaption>金属：22号避难所栏杆与门、HELIOS 塔门框、第一人称武器。原版贴图，环境反射+原作光泽度</figcaption></figure>
 </section>
 
 <section id="camfx">
