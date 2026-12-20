@@ -31,7 +31,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <h1>原生 NV：原版与增强版画质对比</h1>
 <p class="lede">这是一个《辐射：新维加斯》原生移植项目的开发进度展示。游戏由我们自己的 Vulkan 渲染器绘制，并在其上叠加画质增强效果。左边或 A 是原版画面，右边或 B 是增强画面。除非特别注明，截图都来自 RTX 4090，而且是同一帧、同一机位的对比。</p>
 <nav>
-<a href="#vivid">鲜艳预设</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
+<a href="#vivid">鲜艳预设</a><a href="#water">水面</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
 </nav>
 
 <section id="vivid">
@@ -44,6 +44,14 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <figure><img src="img/vivid-8scene.jpg" alt="八个场景" loading="lazy"><figcaption>八个场景与天气：原版 / 保真增强 / 鲜艳 3。辐射天气、Vault 等有意设计的氛围都会保留下来。</figcaption></figure>
 <p></p>
 <figure><img src="img/vivid-golden.jpg" alt="黄昏" loading="lazy"><figcaption>黄昏：原版 / 保真增强 / 鲜艳 2（由太阳高度驱动的日落暖光）</figcaption></figure>
+</section>
+
+<section id="water">
+<h2>水面反射 <span class="tag">开发中</span></h2>
+<p class="note">平面反射的分辨率从 512 提高到 2048，并开启 4× MSAA，反射里的物体从 43 个增加到 245 个。另外还加入了掠射角反射和太阳闪光。</p>
+<figure><img src="img/water-morning.jpg" alt="棉林湾清晨" loading="lazy"><figcaption>Cottonwood Cove 早上 8 点：原版 / 鲜艳 3 / 鲜艳 3 + 2048 反射 / 再加掠射角反射和太阳闪光</figcaption></figure>
+<p></p>
+<figure><img src="img/water-planar.jpg" alt="平面反射" loading="lazy"><figcaption>正午：悬崖和天空倒映在水面上</figcaption></figure>
 </section>
 
 <section id="live-vivid">
