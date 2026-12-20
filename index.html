@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原生 NV 画质对比</title>
+<style>
+:root{--bg:#f6f5f2;--fg:#1d1d1f;--muted:#5f6368;--card:#ffffff;--line:#e2e0db;--accent:#b5651d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121416;--fg:#e8e6e3;--muted:#a0a4a8;--card:#1b1e21;--line:#2c3034;--accent:#e0a060}}
+:root[data-theme="dark"]{--bg:#121416;--fg:#e8e6e3;--muted:#a0a4a8;--card:#1b1e21;--line:#2c3034;--accent:#e0a060}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:clamp(26px,4vw,40px);margin:0 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:760px;margin:0 0 28px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}
+nav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--card)}
+nav a:hover{border-color:var(--accent)}
+section{margin:0 0 48px}
+h2{font-size:22px;margin:0 0 6px}
+.tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:middle}
+p.note{color:var(--muted);margin:0 0 14px;max-width:820px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>原生 NV：原版与增强版画质对比</h1>
+<p class="lede">这是一个《辐射：新维加斯》原生移植项目的开发进度展示。游戏由我们自己的 Vulkan 渲染器绘制，并在其上叠加画质增强效果。左边或 A 是原版画面，右边或 B 是增强画面。除非特别注明，截图都来自 RTX 4090，而且是同一帧、同一机位的对比。</p>
+<nav>
+<a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
+</nav>
+
+<section id="live">
+<h2>实机：Goodsprings 主街 <span class="tag">实时运行</span></h2>
+<p class="note">真实游戏会话中实时渲染：色调 75%、发光泛光、4 级阳光阴影。店面的斜影是原版没有的。在 4090 上，全部效果的开销约 0.05–0.3 ms 每帧。</p>
+<figure><img src="img/live-mainstreet.jpg" alt="Goodsprings 主街实机对比" loading="lazy"><figcaption>A 原版 / B 增强（同一会话，第 4464 帧）</figcaption></figure>
+</section>
+
+<section>
+<h2>实机：转动镜头 <span class="tag">实时运行</span></h2>
+<p class="note">早期实机原型，只开了色调和泛光，还没有阳光阴影。</p>
+<figure><img src="img/live-turn.jpg" alt="实机转动镜头" loading="lazy"><figcaption>风车 → 主街 → 房屋</figcaption></figure>
+</section>
+
+<section id="combined">
+<h2>全部效果 vs 原版 <span class="tag">离线回放</span></h2>
+<p class="note">开启的效果：暖色泛光 4×、色调 75%、4 级阳光阴影（地面、建筑、植被、角色都接收阴影）、接触 AO 18%。</p>
+<figure><img src="img/offline-street.jpg" alt="主街全部效果" loading="lazy"><figcaption>主街：店面阴影、双头牛的落地阴影、更丰富的对比</figcaption></figure>
+<p></p>
+<figure><img src="img/offline-tower.jpg" alt="水塔方向全部效果" loading="lazy"><figcaption>水塔方向：太阳在镜头后方，变化较细微</figcaption></figure>
+</section>
+
+<section id="msaa">
+<h2>阳光阴影 + 4× MSAA</h2>
+<p class="note">在游戏默认的 4× 多重采样抗锯齿下，阳光阴影同样生效。共有 454 个投影物体，其中 12 个是骨骼角色。</p>
+<figure><img src="img/sun-msaa.jpg" alt="MSAA 下的阳光阴影" loading="lazy"><figcaption>A 关闭阳光 / B 开启阳光；右下是变暗区域放大 4 倍</figcaption></figure>
+</section>
+
+<section id="sun">
+<h2>阳光阴影：地面与物体</h2>
+<p class="note">原版的光照阶段没有动态阳光阴影。我们只削弱阳光直射这一项，原版的顶点色调、环境光和雾都保留。</p>
+<figure><img src="img/sun-terrain.jpg" alt="地面阳光阴影" loading="lazy"><figcaption>投在地面上：房屋、树、风车</figcaption></figure>
+<p></p>
+<figure><img src="img/sun-objects.jpg" alt="物体接收阴影" loading="lazy"><figcaption>投在墙面与物体上，物体也会给自己投影</figcaption></figure>
+</section>
+
+<section id="actor">
+<h2>角色阴影</h2>
+<figure><img src="img/sun-actor.jpg" alt="双头牛阴影" loading="lazy"><figcaption>双头牛的影子从蹄子开始向路面延伸；牛角下方也有自身投影</figcaption></figure>
+</section>
+
+<section id="tone">
+<h2>电影感色调</h2>
+<figure><img src="img/tone-windmill.jpg" alt="色调强度对比" loading="lazy"><figcaption>原版 / 45% / 75%（增强默认值）/ 100%</figcaption></figure>
+</section>
+
+<section id="bloom">
+<h2>暖色泛光（室内）</h2>
+<figure><img src="img/bloom-interior.jpg" alt="室内泛光" loading="lazy"><figcaption>灯罩呈暖白，并有柔和的光晕，且不会过曝成纯白</figcaption></figure>
+</section>
+
+<footer>开发中的进度截图，画面版权归原游戏所有。本页只展示对比截图，不包含任何游戏文件、代码或 mod。</footer>
+</main>
+</body>
+</html>
