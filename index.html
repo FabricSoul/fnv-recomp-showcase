@@ -31,7 +31,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <h1>原生 NV：原版与增强版画质对比</h1>
 <p class="lede">这是一个《辐射：新维加斯》原生移植项目的开发进度展示。游戏由我们自己的 Vulkan 渲染器绘制，并在其上叠加画质增强效果。左边或 A 是原版画面，右边或 B 是增强画面。除非特别注明，截图都来自 RTX 4090，而且是同一帧、同一机位的对比。</p>
 <nav>
-<a href="#vivid">鲜艳预设</a><a href="#water">水面</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
+<a href="#vivid">鲜艳预设</a><a href="#water">水面</a><a href="#volume">体积光</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
 </nav>
 
 <section id="vivid">
@@ -44,6 +44,12 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <figure><img src="img/vivid-8scene.jpg" alt="八个场景" loading="lazy"><figcaption>八个场景与天气：原版 / 保真增强 / 鲜艳 3。辐射天气、Vault 等有意设计的氛围都会保留下来。</figcaption></figure>
 <p></p>
 <figure><img src="img/vivid-golden.jpg" alt="黄昏" loading="lazy"><figcaption>黄昏：原版 / 保真增强 / 鲜艳 2（由太阳高度驱动的日落暖光）</figcaption></figure>
+</section>
+
+<section id="volume">
+<h2>体积光 <span class="tag">新</span></h2>
+<p class="note">云层透射的光柱，用的是实测的 HDR 云层透光率和太阳径向散射。室内的光束在窗户百叶的真实深度上做了 128 步光线步进，并替换掉原版的 3 条假光柱。</p>
+<figure><img src="img/volumetric.jpg" alt="体积光" loading="lazy"><figcaption>上：Cottonwood Cove 日出时穿过云层的光柱。下：Doc Mitchell 家窗户照进来的光束。左边是之前的鲜艳 3，右边是体积光预览，强度 3。</figcaption></figure>
 </section>
 
 <section id="water">
