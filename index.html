@@ -31,8 +31,16 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <h1>原生 NV：原版与增强版画质对比</h1>
 <p class="lede">这是一个《辐射：新维加斯》原生移植项目的开发进度展示。游戏由我们自己的 Vulkan 渲染器绘制，并在其上叠加画质增强效果。左边或 A 是原版画面，右边或 B 是增强画面。除非特别注明，截图都来自 RTX 4090，而且是同一帧、同一机位的对比。</p>
 <nav>
-<a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
+<a href="#vivid">鲜艳预设</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
 </nav>
+
+<section id="vivid">
+<h2>鲜艳 / 电影预设 <span class="tag">新</span></h2>
+<p class="note">从源头去掉了原版 ImageSpace 的黄色滤镜，重新分配了光照（阳光偏暖，阴影偏冷），并加入电影感色调曲线、AO 和天空光。界面保持原样。</p>
+<figure><img src="img/vivid-5x5.jpg" alt="五个场景、五种风格" loading="lazy"><figcaption>原版 / 保真增强 / 鲜艳 1–3：主街、风车、正午、黄昏、室内</figcaption></figure>
+<p></p>
+<figure><img src="img/vivid-levels.jpg" alt="鲜艳三档强度" loading="lazy"><figcaption>主街：温和 / 平衡 / 大胆</figcaption></figure>
+</section>
 
 <section id="live">
 <h2>实机：Goodsprings 主街 <span class="tag">实时运行</span></h2>
