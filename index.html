@@ -31,11 +31,53 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <h1>原生 NV：原版与增强版画质对比</h1>
 <p class="lede">这是一个《辐射：新维加斯》原生移植项目的开发进度展示。游戏由我们自己的 Vulkan 渲染器绘制，并在其上叠加画质增强效果。左边或 A 是原版画面，右边或 B 是增强画面。除非特别注明，截图都来自 RTX 4090，而且是同一帧、同一机位的对比。</p>
 <nav>
-<a href="#showcase6">六场景总览</a><a href="#vivid">鲜艳预设</a><a href="#water">水面</a><a href="#volume">体积光</a><a href="#mat">材质</a><a href="#camfx">镜头效果</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
+<a href="#nextgen">新一代渲染</a><a href="#lod">远景 LOD</a><a href="#rt">光追</a><a href="#assets">高清资源</a><a href="#showcase6">六场景总览</a><a href="#vivid">鲜艳预设</a><a href="#water">水面</a><a href="#volume">体积光</a><a href="#mat">材质</a><a href="#camfx">镜头效果</a><a href="#live">实机效果</a><a href="#combined">全部效果</a><a href="#msaa">阴影 + MSAA</a><a href="#sun">阳光阴影</a><a href="#actor">角色阴影</a><a href="#tone">色调</a><a href="#bloom">泛光</a>
 </nav>
 
+<section id="nextgen">
+<h2>新一代渲染：天空、体积阴影、远景、光追 <span class="tag">新</span></h2>
+<p class="note">这一组不是调色，而是换了渲染方法。下面这些都已经通过独立审查，都是在 RTX 4090 上以 1440p 实时运行：物理大气与体积云（0.75–0.80 ms）、反向体积阴影（0.22–0.24 ms）、GPU 地表植被（0.10 ms）、远景 LOD（p95 +0.44 ms），以及实时光追重照明。</p>
+<figure><img src="img/mojave-light.jpg" alt="莫哈维光照" loading="lazy"><figcaption>莫哈维光照：物理大气、体积云、体积光柱和阴影光柱</figcaption></figure>
+<p></p>
+<figure><video src="img/sunset.mp4" controls muted loop playsinline style="width:100%"></video><figcaption>实机日落行走：大气散射随太阳高度连续变化</figcaption></figure>
+<p></p>
+<figure><img src="img/storm-night.jpg" alt="沙尘暴与夜晚" loading="lazy"><figcaption>天气与时间：高太阳 / 低太阳 / 沙尘暴（明亮的赭色沙雾）/ 午夜（月亮、星空、银河，以及被月光照亮的地面）</figcaption></figure>
+<p></p>
+<figure><img src="img/transition.jpg" alt="天气过渡" loading="lazy"><figcaption>天气过渡平滑，晨昏时光源从月亮连续过渡到太阳</figcaption></figure>
+<p></p>
+<figure><img src="img/shafts.jpg" alt="阴影光柱" loading="lazy"><figcaption>阴影光柱（反向体积光）：水塔、风车和电线杆在雾里投下暗色光束，能量守恒积分</figcaption></figure>
+<p></p>
+<figure><img src="img/cover.jpg" alt="地表植被" loading="lazy"><figcaption>GPU 地表植被：草、稻草和碎石，会投影，会随风摆动，会被角色压弯</figcaption></figure>
+<p></p>
+<figure><video src="img/wind.mp4" controls muted loop playsinline style="width:100%"></video><figcaption>风：草、灌木和树随阵风摆动</figcaption></figure>
+</section>
+
+<section id="lod">
+<h2>远景 LOD：不再“走近了才画出来” <span class="tag">新</span></h2>
+<p class="note">远处的地形用全分辨率材质，树用 impostor 卡片，建筑带 AO 和阴影；按 mod 加载顺序烘焙。近远交接是抖动淡入淡出，没有空洞、重叠和泄漏。</p>
+<figure><img src="img/lod-panorama.jpg" alt="远景全景" loading="lazy"><figcaption>远景：赌城大道 / 古德斯普林斯 / 胡佛水坝 / 红岩峡谷，左 原版 DXVK，右 鲜艳3 + 新远景（同一帧）</figcaption></figure>
+<p></p>
+<figure><img src="img/lod-isolated.jpg" alt="远景单独显示" loading="lazy"><figcaption>单独显示远景层</figcaption></figure>
+<p></p>
+<figure><video src="img/lod-run.mp4" controls muted loop playsinline style="width:100%"></video><figcaption>实机 53 秒：古德斯普林斯奔跑（速度 200%），左原版，右新远景。1,469 个同步帧对，近环检查零侵入</figcaption></figure>
+</section>
+
+<section id="rt">
+<h2>实时光追重照明 <span class="tag">实验</span></h2>
+<p class="note">ReSTIR 风格半分辨率光照，再用全分辨率材质重建，以 768 spp 路径追踪作为参考。Vault 22 和红岩已经达到新一代的观感；白天室外的能量还在调。</p>
+<figure><img src="img/rt-energy.jpg" alt="光追对比" loading="lazy"><figcaption>六个场景，匹配回放机位，1080p：左 鲜艳3 / 中 实时光追 / 右 768 spp 路径追踪参考。每行标注光追与路径追踪的亮度误差。湖湾的天空偏紫是已知问题，正在修复。</figcaption></figure>
+<p></p>
+<figure><video src="img/walk-rt.mp4" controls muted loop playsinline style="width:100%"></video><figcaption>实机光追行走</figcaption></figure>
+</section>
+
+<section id="assets">
+<h2>高清资源：整合包 mod 素材 <span class="tag">新</span></h2>
+<p class="note">VNV/SALVO 整合包里的 2K 贴图已经替换原版素材；MAT 材质、发光和泛光也作用在替换后的资源上，没有可测的性能开销。</p>
+<figure><img src="img/assets-a.jpg" alt="资源特写" loading="lazy"><figcaption>特写，720p：左 原版 DXVK / 中 鲜艳3 / 右 鲜艳3 + VNV 整合包资源（只替换 DDS 和 NIF，不用 AI）。天气、动画和机位时间可能略有不同。</figcaption></figure>
+</section>
+
 <section id="showcase6">
-<h2>鲜艳3：六个场景总览 + 实机视频 <span class="tag">新</span></h2>
+<h2>鲜艳3：六个场景总览 + 实机视频</h2>
 <figure><img src="img/showcase6.jpg" alt="六场景" loading="lazy"><figcaption>左：原版　右：鲜艳3（Primm / 湖湾 / 避难所 / 红岩 / 赌城大道 / 夜晚）。已包含材质 PBR，红岩/赌城大道/避难所已修正。</figcaption></figure>
 <p></p>
 <figure><video src="img/primm.mp4" controls muted loop playsinline style="width:100%"></video><figcaption>实机 16 秒：Primm，左 DXVK 原版，右 鲜艳3（含材质）</figcaption></figure>
